@@ -29,14 +29,16 @@ Fill a brief description of this experiment here
 
 <b>Name of Developer | <b> Anurag Singh
 :--|:--|
-<b> Institute | <b> Rajkiya Engineering College Banda  
-<b> Email id|     <b> anuragsingh1442@gmail.com 
-<b> Department |   <b> <a style="color:white;" href=" https://anurag-singh-404.github.io/Testing_Lightning_Arrester_Characteristics_and_Residual_Voltage/"></a>
+<b> Institute | <b> Rajkiya Engineering College Banda  /"></a>
 
+<b> Email id|     <b> anuragsingh1442@gmail.com 
+<b> Department |   <b> 
 
 ### Contributors List
+<h2> open project</h2>
+  <a style="color:white;" href=" https://anurag-singh-404.github.io/Testing_Lightning_Arrester_Characteristics_and_Residual_Voltage/"></a> |
 
-SrNo | Name |  <a style="color:white;" href=" https://anurag-singh-404.github.io/Testing_Lightning_Arrester_Characteristics_and_Residual_Voltage/"></a> | Department| Institute | Email id
+SrNo | Name | Department| Institute | Email id
 :--|:--|:--|:--|:--|:--|
 1 | . | . | . | . | .
 2 | . | . | . | . | .
