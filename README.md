@@ -4,7 +4,7 @@
 <b>Discipline | <b> IT
 
 <b> Lab | <b> Virtual-Lab
-<b> Experiment|     <b> <a href=" https://anurag-singh-404.github.io/Testing_Lightning_Arrester_Characteristics_and_Residual_Voltage/"></a>
+<b> Experiment|<b> <a href=" https://anurag-singh-404.github.io/Testing_Lightning_Arrester_Characteristics_and_Residual_Voltage/"
 
 ### About the Experiment 
 Aim:-
