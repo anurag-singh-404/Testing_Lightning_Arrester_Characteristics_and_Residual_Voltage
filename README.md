@@ -36,7 +36,7 @@ Fill a brief description of this experiment here
 
 ### Contributors List
 <h2> open project</h2>
-  <a style="color:white;" href=" https://anurag-singh-404.github.io/Testing_Lightning_Arrester_Characteristics_and_Residual_Voltage/"></a> |
+  <a href="experiment/simulation/index.html"></a> |
 
 SrNo | Name | Department| Institute | Email id
 :--|:--|:--|:--|:--|:--|
