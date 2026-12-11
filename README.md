@@ -14,7 +14,7 @@ A lightning arrester protects electrical equipment from high-voltage surges caus
 
 Working Principle-
 Under normal voltage, the arrester offers high resistance. During a surge, it conducts current and diverts it to earth, limiting the voltage across the protected equipment.
-
+<h3> <a href=" https://anurag-singh-404.github.io/Testing_Lightning_Arrester_Characteristics_and_Residual_Voltage/">project simulation</a></h3>
 Procedure-
 Connect the lightning arrester to the test circuit.
 Apply the specified surge voltage.
