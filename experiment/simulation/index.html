@@ -1,13 +1,210 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<!-- Add CSS at the head of HTML file -->
-    <link rel="stylesheet" href="./css/main.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testing Lightning Arrester Characteristics and Residual Voltage | Virtual Labs</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-		<!-- Your code goes here-->
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <a class="brand" href="#"><span class="brand-mark">⚗</span><span><b>Virtual</b><em>Labs</em><small>An MoE Govt of India Initiative</small></span></a>
+  <div class="top-actions"><span class="stars">☆ ☆ ☆ ☆ ☆</span><button class="pill" id="rateBtn">Rate Me</button><button class="pill" id="bugBtn">Report a Bug</button></div>
+</header>
+<div class="orange-line"></div>
+<div class="breadcrumb">Electrical Engineering <span>›</span> High Voltage Engineering <span>›</span> Experiments</div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="Experiment sections">
+      <a class="active" href="#aim" data-section="aim">Aim</a>
+      <a href="#theory" data-section="theory">Theory</a>
+      <a href="#pretest" data-section="pretest">Pretest</a>
+      <a href="#procedure" data-section="procedure">Procedure</a>
+      <a href="#simulation" data-section="simulation">Simulation</a>
+      <a href="#posttest" data-section="posttest">Posttest</a>
+      <a href="#references" data-section="references">Reference</a>
+      <a href="#feedback" data-section="feedback">Feedback</a>
+    </nav>
+  </aside>
+  <main>
+    <h1>Testing Lightning Arrester Characteristics and Residual Voltage</h1>
+    <section id="aim" class="panel active-panel">
+      <h2>Aim</h2>
+      <p>To study the operating characteristics of a metal-oxide lightning arrester and observe how the residual voltage across the arrester varies with the magnitude of surge current.</p>
+      <ul><li>Understand the protective function of a lightning arrester.</li><li>Study the non-linear voltage-current (V-I) characteristic.</li><li>Estimate the residual voltage for different surge-current values using the illustrative simulation.</li></ul>
+    </section>
+    <section id="theory" class="panel">
+      <h2>Theory</h2>
+      <h3>1. Introduction</h3>
+      <p>Power-system equipment is designed to operate within a specified insulation level. Lightning strokes, switching operations, and certain system faults can produce transient overvoltages that rise much faster than normal power-frequency voltage. If the voltage stress exceeds the insulation withstand capability of a transformer, cable, rotating machine, or other apparatus, insulation breakdown and equipment damage may occur.</p>
+      <p>A surge arrester is a protective device connected between the line and earth, or across the insulation to be protected. It limits excessive transient voltage by providing a low-impedance path for surge current and then returns to its normal high-impedance condition after the transient has passed.</p>
+      <h3>2. Metal-Oxide (ZnO) Lightning Arrester</h3>
+      <p>Modern gapless arresters commonly use metal-oxide varistor (MOV) elements made primarily from zinc oxide with small quantities of other metal oxides. The material is manufactured and processed so that its electrical resistance is highly non-linear. Several disks are stacked in series inside an insulated housing. The stack, end fittings, seals, and grading components form the complete arrester assembly.</p>
+      <p>At normal system voltage, the ZnO elements conduct only a small leakage current. During a surge, the voltage rises and the elements become strongly conductive. The arrester diverts surge current to earth and clamps the voltage across its terminals. When the surge ends, the current falls and the arrester returns to its low-leakage operating state.</p>
+      <h3>3. Voltage-Current (V-I) Characteristic</h3>
+      <p>The V-I characteristic of a metal-oxide arrester is non-linear. In its normal operating region, a relatively small current flows. In the high-current region, a small increase in voltage can produce a large increase in current. This property enables the arrester to remain almost non-conducting during normal service while conducting heavily during an overvoltage event.</p>
+      <div class="formula"><strong>Conceptual relation:</strong> I = kV<sup>α</sup> (over a limited region), where k and α depend on the varistor material and construction. This is a conceptual non-linear model, not a universal arrester equation.</div>
+      <h3>4. Residual Voltage</h3>
+      <p>Residual voltage, also called discharge voltage in relevant test contexts, is the voltage that appears across the arrester terminals while a specified surge current passes through it. It is an important parameter when coordinating the arrester protective level with the insulation withstand level of the equipment. The equipment insulation should have an adequate margin above the protective level after considering the complete installation.</p>
+      <p>Residual voltage is not one fixed value for every condition. It depends on the magnitude and waveform of the discharge current, current polarity, arrester design and rating, temperature, and the measurement arrangement. Long connecting leads can add an inductive voltage component during a fast surge, so the arrester should be installed with short, direct connections in accordance with the manufacturer's instructions.</p>
+      <h3>5. Energy Handling and Thermal Stability</h3>
+      <p>During a surge, the arrester absorbs energy while conducting current. Its ability to withstand the electrical and thermal stress is limited. Repeated or severe surges can heat the metal-oxide blocks. A correctly selected arrester must have ratings suitable for the system voltage, temporary overvoltage conditions, expected surge duty, and installation environment. Thermal stability means that, after the specified operating duty, the arrester can return to a stable thermal condition rather than continuing to heat uncontrollably.</p>
+      <h3>6. Important Ratings and Terms</h3>
+      <ul>
+        <li><b>Rated voltage:</b> a designated voltage value used in the arrester's rating and application.</li>
+        <li><b>Continuous operating voltage (Uc):</b> the maximum power-frequency voltage that may be applied continuously across the arrester terminals under specified conditions.</li>
+        <li><b>Nominal discharge current:</b> a specified peak value of lightning impulse current used for classification and testing.</li>
+        <li><b>Reference voltage:</b> a specified power-frequency voltage measured at a defined reference-current condition.</li>
+        <li><b>Residual voltage:</b> the voltage across the arrester during the passage of a specified surge current.</li>
+        <li><b>Energy/charge capability:</b> the arrester's ability to withstand specified electrical stress without unacceptable damage or loss of stability.</li>
+      </ul>
+      <h3>7. Factors Affecting Arrester Performance</h3>
+      <p>Performance depends on correct selection and installation. Important factors include system grounding and voltage, maximum continuous operating voltage, temporary overvoltages, expected lightning and switching surges, arrester protective characteristics, energy duty, altitude and pollution conditions, housing condition, and the length and routing of connecting leads. The arrester must be coordinated with the insulation level of the protected equipment.</p>
+      <h3>8. Purpose of This Virtual Experiment</h3>
+      <p>This experiment demonstrates the qualitative relationship between surge current and residual voltage. The interactive model uses an illustrative curve to show how the voltage changes as the selected current changes. Its numerical values are teaching values only; they are not manufacturer data, certified test results, or a substitute for IEC/IEEE test procedures.</p>
+      <div class="callout"><b>Safety note:</b> Actual impulse testing involves hazardous high voltage and high current. It must be carried out only in a properly designed high-voltage laboratory by trained personnel using approved interlocks, grounding, barriers, and test procedures. Never attempt a real high-voltage test using this browser simulation.</div>
+    </section>
+    <section id="pretest" class="panel">
+      <h2>Pretest</h2>
+      <p>Attempt the 10 questions before starting the experiment. After submission, each answer is checked. Incorrect answers show the correct option with an explanation.</p>
+      <div class="quiz-toolbar"><span>10 Multiple Choice Questions · 4 options each</span><button class="reset-btn" type="button" id="pretestFormReset">Reset Answers</button></div>
+      <form class="quiz" id="pretestForm">
+        <div id="pretestFormQuestions"></div>
+        <button class="run-btn quiz-submit" type="submit">Submit Pretest</button>
+        <div class="quiz-score" id="pretestFormScore" aria-live="polite"></div>
+      </form>
+    </section>
+    <section id="procedure" class="panel">
+      <h2>Procedure</h2>
+      <p>Follow these steps to study the illustrative lightning-arrester characteristics in the virtual laboratory.</p>
+      <ol>
+        <li>Open the experiment and read the Aim and Theory sections carefully.</li>
+        <li>Study the arrester connection diagram and identify the line terminal, ZnO arrester element, and earth connection.</li>
+        <li>Read the safety note and remember that this is a computer-based educational simulation, not a real high-voltage test.</li>
+        <li>Open the Simulation section and observe the initial voltage-current characteristic displayed on the graph.</li>
+        <li>Move the surge-current slider to select a value within the available range.</li>
+        <li>Click the <b>Run Simulation</b> button to calculate the illustrative residual voltage for the selected surge current.</li>
+        <li>Observe the residual-voltage readout and the marked operating point on the V-I graph.</li>
+        <li>Repeat the simulation for several different current values, including lower and higher values, and record each result in the observation table.</li>
+        <li>Compare the recorded values and describe the trend between surge current and residual voltage. Remember that the displayed relationship is an illustrative model.</li>
+        <li>Complete the Posttest and review the References to reinforce the concepts learned in the experiment.</li>
+      </ol>
+    </section>
+    <section id="simulation" class="panel">
+      <h2>Simulation</h2>
+      <p class="muted">Follow the guided steps below to enter a surge current, run the model, and view the simulated operation and output.</p>
+      <div class="sim-instructions guided-instructions" aria-live="polite">
+        <h3>Simulation Instructions</h3>
+        <div class="guide-step"><span class="step-number" id="guideStepNumber">Step 1</span><div><strong id="guideStepTitle">Enter the surge current</strong><p id="guideStepText">Click “Enter Surge Current” to open the input box. Type a value from 1 kA to 20 kA.</p></div></div>
+        <p class="guide-status" id="guideStatus">Waiting for surge-current input.</p>
+      </div>
+      <div class="sim-grid">
+        <div class="controls">
+          <label for="current">Surge current: <strong><span id="currentVal">5</span> kA</strong></label>
+          <button class="run-btn" id="openCurrentInput" type="button">Enter Surge Current</button>
+          <div class="current-entry" id="currentEntry" hidden>
+            <label for="current">Enter value (1–20 kA)</label>
+            <input id="current" type="number" min="1" max="20" value="5" step="0.5">
+            <button class="run-btn" id="confirmCurrent" type="button">Confirm Current</button>
+          </div>
+          <button class="run-btn" id="runBtn" disabled>▶ Start Simulation</button>
+          <button class="reset-btn" id="resetBtn">Reset</button>
+          <div class="readout"><span>Estimated residual voltage</span><strong id="voltageVal">— kV</strong></div>
+          <p class="tiny">Model: Ures = 20 + 3.2 × √I (kV), where I is in kA. Values are illustrative only.</p>
+        </div>
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 520 300" role="img" aria-label="Lightning arrester connected between line and earth">
+            <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2697ce"/></marker></defs>
+            <text x="24" y="38" class="svg-label">LINE / SURGE INPUT</text>
+            <path d="M25 65 H190" class="wire"/>
+            <circle cx="190" cy="65" r="5" class="node"/>
+            <path d="M190 65 V105" class="wire"/>
+            <rect x="155" y="105" width="70" height="92" rx="8" class="arrester"/>
+            <path d="M166 125 L214 145 M166 150 L214 170" class="zig"/>
+            <text x="240" y="145" class="svg-label">ZnO arrester</text>
+            <path d="M190 197 V245 H120" class="wire"/>
+            <path d="M120 245 H260" class="wire"/>
+            <path d="M155 257 H225 M168 269 H212 M181 281 H199" class="earth"/>
+            <text x="24" y="235" class="svg-label">EARTH</text>
+            <path d="M190 80 V98" class="surge-arrow" marker-end="url(#arrow)"/>
+            <text x="300" y="65" class="svg-label">Residual voltage is</text>
+            <text x="300" y="86" class="svg-label">measured across</text>
+            <text x="300" y="107" class="svg-label">the arrester.</text>
+            <path d="M235 151 H285" class="measure"/>
+            <text x="300" y="165" class="svg-small">V<tspan baseline-shift="sub">res</tspan></text>
+          </svg>
+        </div>
+      </div>
+      <div class="live-view-card" aria-live="polite">
+        <div class="live-view-heading"><h3>3D Working View – Live Simulation</h3><span id="liveViewState">Waiting for input</span></div>
+        <div class="live-scene" id="liveScene">
+          <div class="live-line-label">SURGE INPUT / LINE</div>
+          <div class="live-line"></div><div class="surge-pulse"></div>
+          <div class="arrester-3d-live"><div class="live-cap"></div><div class="live-body"><b>ZnO</b><small>ARRESTER</small></div><div class="live-base"></div></div>
+          <div class="live-earth-wire"></div><div class="live-earth-symbol"><i></i><i></i><i></i></div>
+          <div class="live-earth-label">EARTH</div>
+          <div class="live-flow-note" id="liveFlowNote">Confirm a surge-current value, then start the simulation to see the surge path.</div>
+        </div>
+        <p class="live-explanation" id="liveExplanation">The ZnO element remains in its normal high-resistance state until the simulated surge is applied.</p>
+      </div>
+      <div class="output-result-card" aria-live="polite">
+        <h3>Output Result</h3>
+        <div class="output-grid">
+          <div><span>Selected surge current</span><strong id="outputCurrent">— kA</strong></div>
+          <div><span>Calculated residual voltage</span><strong id="outputVoltage">— kV</strong></div>
+          <div><span>Simulation status</span><strong id="outputStatus">Not run</strong></div>
+        </div>
+        <p id="outputRemark">Select a surge current and run the simulation to display the result here.</p>
+      </div>
+      <div class="chart-card"><div class="chart-head"><b>Illustrative V-I Characteristic</b><span id="chartNote">Run the simulation to mark a point</span></div><canvas id="chart" width="900" height="340"></canvas></div>
 
-	<!-- Add JS at the bottom of HTML file --> 
-        <script src="./js/main.js"></script>
-</body>
-</html>
+      <h2>Observations</h2>
+      <p>Use the simulation to fill the table. The values below are calculated by the illustrative model, not measured laboratory readings.</p>
+      <div class="table-wrap"><table><thead><tr><th>Surge current (kA)</th><th>Estimated residual voltage (kV)</th><th>Remark</th></tr></thead><tbody id="obsBody"><tr><td colspan="3">No observations recorded yet. Run the simulation.</td></tr></tbody></table></div>
+      <button class="reset-btn" id="clearObs">Clear Observations</button>
+    </section>
+
+
+    <section id="posttest" class="panel">
+      <h2>Posttest</h2>
+      <p>Attempt the 10 questions after completing the simulation. Submit to see your score, correct answers, and explanations for every question.</p>
+      <div class="quiz-toolbar"><span>10 Multiple Choice Questions · 4 options each</span><button class="reset-btn" type="button" id="posttestFormReset">Reset Answers</button></div>
+      <form class="quiz" id="posttestForm">
+        <div id="posttestFormQuestions"></div>
+        <button class="run-btn quiz-submit" type="submit">Submit Posttest</button>
+        <div class="quiz-score" id="posttestFormScore" aria-live="polite"></div>
+      </form>
+    </section>
+    <section id="references" class="panel">
+      <h2>Reference</h2>
+      <h3>Books</h3>
+      <ol>
+        <li>Kuffel, E., Zaengl, W. S., and Kuffel, J., <i>High Voltage Engineering: Fundamentals</i>, 2nd Edition, Butterworth-Heinemann, 2000. <a href="https://shop.elsevier.com/books/high-voltage-engineering-fundamentals/kuffel/978-0-7506-3634-6" target="_blank" rel="noopener">Publisher / book details</a>.</li>
+        <li>Naidu, M. S., and Kamaraju, V., <i>High Voltage Engineering</i>, McGraw Hill Education. Refer to the chapters on overvoltages, insulation coordination, and high-voltage testing.</li>
+      </ol>
+      <h3>Standards and technical references</h3>
+      <ol>
+        <li>International Electrotechnical Commission, <i>IEC 60099-4:2014 — Surge arresters: Metal-oxide surge arresters without gaps for a.c. systems</i>. <a href="https://webstore.iec.ch/en/publication/735" target="_blank" rel="noopener">Official IEC publication page</a>.</li>
+        <li>International Electrotechnical Commission, <i>IEC 60099-5:2018 — Surge arresters: Selection and application recommendations</i>. <a href="https://webstore.iec.ch/en/publication/33842" target="_blank" rel="noopener">Official IEC publication page</a>.</li>
+        <li>IEEE, <i>IEEE Std C62.11 — Standard for Metal-Oxide Surge Arresters for AC Power Circuits</i>. Consult the current applicable edition through the <a href="https://standards.ieee.org/" target="_blank" rel="noopener">official IEEE Standards website</a>.</li>
+        <li>Siemens, <i>Metal-Oxide Surge Arresters in High-Voltage Systems — Fundamentals</i>. <a href="https://support.industry.siemens.com/cs/attachments/109747132/Metal-Oxide_Surge_Arresters_in_High-Voltage_Systems_-_Fundamentals.pdf" target="_blank" rel="noopener">Technical handbook (PDF)</a>.</li>
+      </ol>
+      <p class="muted">The standards listed above are technical references; consult the official publisher for the applicable edition, amendments, and full test requirements. Links checked for this project update.</p>
+    </section>
+    <section id="feedback" class="panel">
+      <h2>Feedback</h2>
+      <p>Share your feedback about this virtual experiment.</p>
+      <div class="feedback-row"><label>Your rating</label><select id="rating"><option>5 - Excellent</option><option>4 - Very Good</option><option>3 - Good</option><option>2 - Fair</option><option>1 - Needs Improvement</option></select></div>
+      <textarea id="comment" placeholder="Write your feedback here..."></textarea>
+      <button class="run-btn" id="submitFeedback">Submit Feedback</button><span id="feedbackMsg" class="muted"></span>
+    </section>
+  </main>
+</div>
+<footer>
+  <div class="footer-cols"><div><b>Community Links</b><hr><p>Sakshat Portal<br>Outreach Portal<br>FAQ: Virtual Labs</p></div><div><b>Contact Us</b><hr><p>For academic assistance, contact your course instructor or institution.</p></div><div><b>Follow Us</b><hr><p>●　●　●　●</p></div></div>
+  <div class="copyright">Educational Virtual Lab Project · For learning and demonstration</div>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body></html>
