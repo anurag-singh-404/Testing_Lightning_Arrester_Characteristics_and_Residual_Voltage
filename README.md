@@ -29,17 +29,10 @@ Fill a brief description of this experiment here
 
 <b>Name of Developer | <b> Anurag Singh
 :--|:--|
-<b> Institute | <b> Rajkiya Engineering College Banda  /"></a>
+<b> Institute | <b> Rajkiya Engineering College Banda
+<b> Email id  | <b> anuragsingh1442@gmail.com 
+<b> Department |<b> Information Technology
 
-<b> Email id|     <b> anuragsingh1442@gmail.com 
-<b> Department |   <b> 
-<h2> open project</h2>
+<h2> Open Project </h2>
   <a href="experiment/simulation/index.html">Open Simulation</a> <hr>
   
-### Contributors List
-|
-
-SrNo | Name | Department| Institute | Email id
-:--|:--|:--|:--|:--|:--|
-1 | . | . | . | . | .
-2 | . | . | . | . | .
