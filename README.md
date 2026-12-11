@@ -2,9 +2,9 @@
 
 
 <b>Discipline | <b> IT
-:--|:--|
+
 <b> Lab | <b> Virtual-Lab
-<b> Experiment|     <b>  Testing Lightning Arrester Characteristics and Residual Voltage
+<b> Experiment|     <b> <a href=" https://anurag-singh-404.github.io/Testing_Lightning_Arrester_Characteristics_and_Residual_Voltage/"></a>
 
 ### About the Experiment 
 Aim:-
