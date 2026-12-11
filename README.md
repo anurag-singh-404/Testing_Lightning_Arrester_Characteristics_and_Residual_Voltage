@@ -31,7 +31,8 @@ Fill a brief description of this experiment here
 :--|:--|
 <b> Institute | <b> Rajkiya Engineering College Banda  
 <b> Email id|     <b> anuragsingh1442@gmail.com 
-<b> Department |   <b> Information Technology
+<b> Department |   <b> <a href=" https://anurag-singh-404.github.io/Testing_Lightning_Arrester_Characteristics_and_Residual_Voltage/"></a>
+
 
 ### Contributors List
 
